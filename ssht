@@ -133,6 +133,12 @@ fi
 unset SSHT_PID
 SSHT_PID=$(pgrep -f -x "$SSHT_CMD")
 
+echo SSHT_CMD = $SSHT_CMD
+echo SSHT_HOST = $SSHT_HOST
+echo SSHT_PID = $SSHT_PID
+echo SSHT_PORT = $SSHT_PORT
+echo SSHT_USERNAME = $SSHT_USERNAME
+
 if test "$opt_connect" = "1"; then
     if test -z "$SSHT_USERNAME"; then
         msg SSHT_USERNAME environment variable is not defined
