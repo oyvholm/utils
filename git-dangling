@@ -11,17 +11,19 @@
 #==============================================================================
 
 progname=git-dangling
-VERSION=0.4.0
+VERSION=0.5.0
 
 opt_blobs=0
 opt_checkpart=0
 opt_deleteonly=0
 opt_help=0
+opt_no_delete_banned=0
 opt_quiet=0
 opt_realgc=0
 opt_verbose=0
 while test -n "$1"; do
 	case "$1" in
+	-B|--no-delete-banned) opt_no_delete_banned=1; shift ;;
 	-b|--blobs) opt_blobs=1; shift ;;
 	-c|--check-part) opt_checkpart=1; shift ;;
 	-D|--delete-only) opt_deleteonly=1; shift ;;
@@ -54,6 +56,9 @@ Usage: $progname [options]
 
 Options:
 
+  -B, --no-delete-banned
+    Don't execute "git-delete-banned", don't delete restored commits or 
+    tags.
   -b, --blobs
     Store dangling blobs as blob-[SHA1] files.
   -c, --check-part
@@ -125,7 +130,7 @@ if test "$store_blobs" = "1"; then
         git show $f >blob-$f && echo $progname: Creating blob-$f
     done
 fi
-git delete-banned
+[ "$opt_no_delete_banned" = "1" ] || git delete-banned
 test "$dangfile" = "$(basename $dangfile)" && rm $dangfile
 [ "$opt_realgc" = "1" ] && git-realgc
 exit 0
