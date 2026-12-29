@@ -31,7 +31,7 @@ our %Opt = (
 
 our $progname = $0;
 $progname =~ s/^.*\/(.*?)$/$1/;
-our $VERSION = '0.4.0';
+our $VERSION = '0.4.1';
 
 Getopt::Long::Configure('bundling');
 GetOptions(
@@ -88,7 +88,7 @@ sub process_file {
 		open(to_fp, ">$f.tmp") or return 1;
 		while ($line = <from_fp>) {
 			chomp($line);
-			if ($line =~ /^(.+?): +(\d+):(.*)$/) {
+			if ($line =~ /^(.+?): *(\d+):(.*)$/) {
 				my ($c1, $c2, $c3) = ($1, $2, $3);
 				$c2 eq "0" && next;
 				$c3 =~ s! /\* gcov \*/$!!;
